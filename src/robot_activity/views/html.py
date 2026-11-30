@@ -687,15 +687,16 @@ CSS = """
 :root{color-scheme:light;--page:#f9f9f7;--surface:#fcfcfb;--raised:#ffffff;--ink:#0b0b0b;--ink-2:#52514e;
 --muted:#898781;--grid:#e1e0d9;--axis:#c3c2b7;--ring:rgba(11,11,11,.10);--act:#2a78d6;--act-still:#86b6ef;
 --act-unknown:#cde2fb;--hatch:#6da7ec;--claimed:#52514e;--dead:#c3c2b7;--idle:#e6e5df;--warn:#fab219;
---bad:#d03b3b;--hover:rgba(11,11,11,.04)}
+--bad:#d03b3b;--hover:rgba(11,11,11,.04);--on-claimed:#fff;--on-pale:#0b0b0b}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--page:#0d0d0d;
 --surface:#1a1a19;--raised:#20201f;--ink:#f0efec;--ink-2:#c3c2b7;--muted:#898781;--grid:#2c2c2a;--axis:#383835;
 --ring:rgba(255,255,255,.10);--act:#3987e5;--act-still:#1c5cab;--act-unknown:#13345e;--hatch:#3987e5;
---claimed:#c3c2b7;--dead:#52514e;--idle:#2c2c2a;--hover:rgba(255,255,255,.05)}}
+--claimed:#c3c2b7;--dead:#52514e;--idle:#2c2c2a;--hover:rgba(255,255,255,.05);--on-claimed:#0b0b0b;
+--on-pale:#f0efec}}
 :root[data-theme="dark"]{color-scheme:dark;--page:#0d0d0d;--surface:#1a1a19;--raised:#20201f;--ink:#f0efec;
 --ink-2:#c3c2b7;--muted:#898781;--grid:#2c2c2a;--axis:#383835;--ring:rgba(255,255,255,.10);--act:#3987e5;
 --act-still:#1c5cab;--act-unknown:#13345e;--hatch:#3987e5;--claimed:#c3c2b7;--dead:#52514e;--idle:#2c2c2a;
---hover:rgba(255,255,255,.05)}
+--hover:rgba(255,255,255,.05);--on-claimed:#0b0b0b;--on-pale:#f0efec}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--page);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
@@ -795,7 +796,10 @@ details.robot[open]>summary::before{transform:rotate(90deg)}
 .tall{display:flex;gap:2px;height:28px}
 .tall .block{border-radius:4px;min-width:2px;display:flex;align-items:center;padding-left:8px;overflow:hidden}
 .in{font-size:12px;font-weight:600;color:#fff;white-space:nowrap}
-.block.idle .in,.block.dead .in,.block.act-still .in,.block.unknown .in{color:#0b0b0b}
+/* WHY tokens, not #0b0b0b: dark mode flips the claimed/idle/dead/still fills light<->dark, so the label on each
+fill must flip with it (2026-11-30 theme check: near-black "48%" on the dark idle fill read at 1.41:1). */
+.block.claimed .in{color:var(--on-claimed)}
+.block.idle .in,.block.dead .in,.block.act-still .in,.block.unknown .in{color:var(--on-pale)}
 .panels{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px 24px}
 .panel{min-width:0;margin-top:14px}.panel.narrow{max-width:560px}
 .scroll{overflow-x:auto}
